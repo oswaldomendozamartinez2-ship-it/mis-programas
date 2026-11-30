@@ -10,47 +10,52 @@ de tamaño 2
 
 
 #include <stdio.h>
-#include <ctype.h>
 
-int main(void)
-{
-    float precio_inicial, kilos, ajuste, precio_final, ganancia;
+int main() {
+    float precioInicial, kilos, ajuste, precioFinal, total;
     char tipo;
     int tamano;
 
-    printf("Precio inicial por kilo: $");
-    scanf("%f", &precio_inicial);
+    printf("Precio inicial por kilo: ");
+    scanf("%f", &precioInicial);
 
-    printf("Kilos entregados en el embarque: ");
+    printf("Kilos del embarque: ");
     scanf("%f", &kilos);
 
     printf("Tipo de uva (A/B): ");
     scanf(" %c", &tipo);
-    tipo = toupper(tipo);
 
-    printf("Tamano de la uva (1/2): ");
+    printf("Tamano (1/2): ");
     scanf("%d", &tamano);
 
-    if (tipo == 'A' && tamano == 1)
-        ajuste = 0.02;          /* cargo de 2 centavos */
-    else if (tipo == 'A' && tamano == 2)
-        ajuste = 0.30;          /* cargo de 30 centavos */
-    else if (tipo == 'B' && tamano == 1)
-        ajuste = -0.30;         /* rebaja de 30 centavos */
-    else if (tipo == 'B' && tamano == 2)
-        ajuste = -0.50;         /* rebaja de 50 centavos */
-    else
-    {
-        printf("Datos invalidos: el tipo debe ser A o B y el tamano 1 o 2.\n");
+    if (tipo == 'A' || tipo == 'a') {
+        if (tamano == 1)
+            ajuste = 0.02;      /* +2 centavos */
+        else if (tamano == 2)
+            ajuste = 0.30;      /* +30 centavos */
+        else {
+            printf("Tamano invalido\n");
+            return 1;
+        }
+    } else if (tipo == 'B' || tipo == 'b') {
+        if (tamano == 1)
+            ajuste = -0.30;     /* -30 centavos */
+        else if (tamano == 2)
+            ajuste = -0.50;     /* -50 centavos */
+        else {
+            printf("Tamano invalido\n");
+            return 1;
+        }
+    } else {
+        printf("Tipo invalido\n");
         return 1;
     }
 
-    precio_final = precio_inicial + ajuste;
-    ganancia = precio_final * kilos;
+    precioFinal = precioInicial + ajuste;
+    total = precioFinal * kilos;
 
-    printf("\nPrecio final por kilo: $%.2f\n", precio_final);
-    printf("Ganancia por la venta: $%.2f\n", ganancia);
+    printf("\nPrecio final por kilo: %.2f\n", precioFinal);
+    printf("Total a recibir por el productor: %.2f\n", total);
 
     return 0;
 }
-

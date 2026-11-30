@@ -8,38 +8,44 @@ de 20 personas de lo contrario el cobro se realiza en base de este numero limite
 #include <stdio.h>
 
 int main(void){
-
-    char tipo;
-    int p;
+    int p,tipo;
     float km, cpk, ct;
 
-    printf("tipo de autobus (a, b, c): ");
-    scanf(" %c", &tipo);
+    printf("tipo de autobus\n[1]autobus de 2 pesos/p\n[2]autobus de 2.50 pesos/p\n[3]autobus de 3 pesos/p\n");
+    scanf(" %d", &tipo);
 
-    printf("kilometros: ");
+    printf("cuantos kilometros va a recorrer: ");
     scanf("%f", &km);
 
-    printf("personas: ");
+    printf("cuantas personas van abordo: ");
     scanf("%d", &p);
 
-    if(tipo=='a'){
-        cpk=2;
-    }
-    else if(tipo=='b'){
-        cpk=2.50;
-    }
-    else {
-        cpk=3;
+    if(km <= 0 || p <= 0){
+        printf("km y personas deben ser > 0\n");
+        return 1;
     }
 
-    if(p<20){
-        p=20;
+    switch(tipo){
+        case 1:
+            cpk = 2.0;
+            break;
+        case 2:
+            cpk = 2.5;
+            break;
+        case 3:
+            cpk = 3.0;
+            break;
+        default:
+            printf("Tipo no valido. Usa 1,2 o 3.\n");
+            return 1;
     }
 
-    ct= p*km*cpk;
+    int pc= (p < 20) ? 20 : p;
 
-    printf("\nCosto total: %.2f\n",ct);
-    printf("Costo por persona: %.2f\n",ct/p);
+    ct = pc * km * cpk;
+
+    printf("\nCosto total: %.2f\n", ct);
+    printf("Costo por persona: %.2f\n", ct / p);
 
     return 0;
 }

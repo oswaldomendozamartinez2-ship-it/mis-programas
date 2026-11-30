@@ -6,7 +6,6 @@ del viaje considerando que cuando este se presupuesta debe haber un minimo
 de 20 personas de lo contrario el cobro se realiza en base de este numero limite 
 */
 
-
 #include <stdio.h>
 
 int main(void){
